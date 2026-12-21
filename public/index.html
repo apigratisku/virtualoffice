@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTB Dev VirtualOffice - 3D Isometric Multi-Agent Roblox Workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Navigation / Ops Header -->
+  <!-- Top Navigation / Ops Header -->
+  <header class="ops-header">
+    <!-- 1. Brand Hierarchy: Virtual Office & NTBDev Workspace -->
+    <div class="brand-section">
+      <div class="brand-title-wrap">
+        <span class="live-pulse" title="Sistem Aktif & Terhubung"></span>
+        <h1 class="brand-title">NTB Dev VirtualOffice</h1>
+      </div>
+      <div class="brand-subtitle-wrap">
+        <span class="brand-subtitle">Roblox Workspace</span>
+      </div>
+    </div>
+
+    <!-- 2. Kumpulan Button Menu (Icon Jelas, Desain Modern UI/UX) -->
+    <nav class="header-nav-menu" aria-label="Menu Navigasi & Kontrol">
+      <!-- Grup Kamera / Sudut Pandang 3D -->
+      <div class="menu-button-group view-controls" role="group" aria-label="Navigasi Tampilan Kamera">
+        <button class="cam-btn active" id="btnBestView" data-cam="bestview" title="Best View Otomatis (Desktop & Mobile)">
+          <span class="btn-icon">🎯</span>
+          <span class="btn-text">Best View</span>
+        </button>
+        <button class="cam-btn" data-cam="overview" title="Tampilan Isometrik Penuh">
+          <span class="btn-icon">🌐</span>
+          <span class="btn-text">Overview</span>
+        </button>
+        <button class="cam-btn bot-cam-btn btn-draven" data-cam="draven" title="Fokus Workstation Draven (NOC & Infra)">
+          <span class="btn-icon icon-dot dot-draven">🔴</span>
+          <span class="btn-text">Draven</span>
+        </button>
+        <button class="cam-btn bot-cam-btn btn-ahri" data-cam="ahri" title="Fokus Workstation Ahri (Customer Service)">
+          <span class="btn-icon icon-dot dot-ahri">🌸</span>
+          <span class="btn-text">Ahri</span>
+        </button>
+        <button class="cam-btn bot-cam-btn btn-darius" data-cam="darius" title="Fokus Workstation Darius (DevOps & Server)">
+          <span class="btn-icon icon-dot dot-darius">🔵</span>
+          <span class="btn-text">Darius</span>
+        </button>
+        <button class="cam-btn" data-cam="pantry" title="Fokus Coffee Lounge & Pantry">
+          <span class="btn-icon">☕</span>
+          <span class="btn-text">Pantry</span>
+        </button>
+        <button class="cam-btn" data-cam="bunk" title="Fokus Ruang Istirahat & Tempat Tidur">
+          <span class="btn-icon">🛌</span>
+          <span class="btn-text">Tidur</span>
+        </button>
+        <button class="cam-btn" data-cam="manager" title="Fokus Ruangan Manager - Bos Galak">
+          <span class="btn-icon">👑</span>
+          <span class="btn-text">Manager</span>
+        </button>
+        <button class="cam-btn" data-cam="meeting" title="Fokus Ruang Rapat - Meeting Room">
+          <span class="btn-icon">🏛</span>
+          <span class="btn-text">Rapat</span>
+        </button>
+        <button class="cam-btn" data-cam="guest" title="Fokus Ruang Tamu & Pintu Masuk Kantor">
+          <span class="btn-icon">🛎</span>
+          <span class="btn-text">Tamu</span>
+        </button>
+      </div>
+
+      <div class="menu-divider"></div>
+
+      <!-- Grup Tombol Aksi / Utilitas -->
+      <div class="menu-button-group action-controls" role="group" aria-label="Aksi & Utilitas">
+        <button class="menu-action-btn btn-chat-toggle" id="chatToggle" title="Buka / Tutup Panel Perintah">
+          <span class="btn-icon">💬</span>
+          <span class="btn-text">Perintah</span>
+        </button>
+        <button class="menu-action-btn btn-audio-toggle" id="audioToggle" title="Toggle Efek Suara (SFX)">
+          <span class="btn-icon">🔊</span>
+          <span class="btn-text">Suara</span>
+        </button>
+        <button class="menu-action-btn btn-user-mgmt" id="userMgmtBtn" title="Manajemen User Akses" style="display: none;">
+          <span class="btn-icon">👥</span>
+          <span class="btn-text">User</span>
+        </button>
+        <a class="menu-action-btn btn-admin-link" id="adminBtn" href="/admin.html" title="Halaman Admin: API Key, Model AI &amp; User">
+          <span class="btn-icon">⚙️</span>
+          <span class="btn-text">Admin</span>
+        </a>
+        <button class="menu-action-btn btn-logout" id="logoutBtn" title="Keluar dari Akun">
+          <span class="btn-icon">🚪</span>
+          <span class="btn-text">Keluar</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 3. Telemetri Ringkas Sistem (Host, CPU, RAM) -->
+    <div class="header-metrics-wrap">
+      <div class="system-metrics" id="systemMetrics">
+        <div class="metric-item" title="Host Server">
+          <span class="metric-label">HOST</span>
+          <span class="metric-val text-green" id="metricHost">server</span>
+        </div>
+        <div class="metric-item" title="CPU Load Average">
+          <span class="metric-label">CPU</span>
+          <span class="metric-val" id="metricCpu">0.15</span>
+        </div>
+        <div class="metric-item" title="RAM Usage">
+          <span class="metric-label">RAM</span>
+          <span class="metric-val" id="metricRam">1.2G</span>
+        </div>
+        <div class="metric-item" title="Gateway Active Status">
+          <span class="metric-label">OPS</span>
+          <span class="metric-val text-cyan" id="metricGateway">Active</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3D Canvas Container -->
+  <div class="viewport-wrapper">
+    <div id="canvas-container"></div>
+
+    <!-- 3D Overlay Badges / Dynamic Billboards are synced via Three.js Vector3 projection -->
+    <div id="character-overlays"></div>
+
+    <!-- Real-time WITA Work Schedule Controller & Indicator -->
+    <div class="schedule-pill-hud" id="schedulePillHud">
+      <div class="schedule-clock-badge">
+        <span class="schedule-icon-live">🕒</span>
+        <span class="schedule-time-val" id="scheduleTimeVal">--:-- WITA</span>
+      </div>
+      <div class="schedule-info-wrap">
+        <span class="schedule-phase-title" id="schedulePhaseTitle">Jadwal WITA</span>
+        <span class="schedule-desc-text" id="scheduleDescText">Sinkronisasi waktu kerja...</span>
+      </div>
+      <div class="schedule-mode-toggle">
+        <select id="scheduleModeSelect" class="schedule-dropdown" title="Simulasi / Uji Coba Jadwal Jam Kerja WITA">
+          <option value="auto">⚡ Mode Otomatis (WITA Realtime)</option>
+          <option value="0730_08">🌅 07.30-08.00 WITA (Pantry: Bangun Tidur, Ngobrol & Ngopi)</option>
+          <option value="08_12">🌅 08.00-12.00 WITA (Meja: Duduk Santai / Ketik)</option>
+          <option value="12_13">🍱 12.00-13.00 WITA (Pantry: Istirahat / Dipanggil)</option>
+          <option value="13_17">☕ 13.00-17.00 WITA (Meja: Kerja & Ngopi Santai)</option>
+          <option value="17_21">🗣️ 17.00-21.00 WITA (Pantry: Santai Ngobrol Staff)</option>
+          <option value="21_0730">🌙 21.00-07.30 WITA (Kamar Tidur: Istirahat Kasur / Bangun)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active Bot Roster / HUD Bar -->
+    <div class="bot-hud-bar">
+      <!-- Draven Card -->
+      <div class="bot-card" id="card-draven" data-bot="draven">
+        <div class="bot-card-header">
+          <div class="bot-avatar border-draven">🔴</div>
+          <div class="bot-info">
+            <div class="bot-name">NOC Draven</div>
+            <div class="bot-handle">@ntbdev_dravenbot</div>
+          </div>
+          <div class="bot-status-tag status-idle" id="status-draven">☕ IDLE (Lounge)</div>
+        </div>
+        <div class="bot-meta">
+          <div class="meta-role">OLT, BGP, Port & Firewall</div>
+          <div class="meta-action" id="action-draven">Menikmati kopi di pantry...</div>
+        </div>
+      </div>
+
+      <!-- Ahri Card -->
+      <div class="bot-card" id="card-ahri" data-bot="ahri">
+        <div class="bot-card-header">
+          <div class="bot-avatar border-ahri">🌸</div>
+          <div class="bot-info">
+            <div class="bot-name">CS Ahri</div>
+            <div class="bot-handle">@ntbdev_ahribot</div>
+          </div>
+          <div class="bot-status-tag status-idle" id="status-ahri">☕ IDLE (Lounge)</div>
+        </div>
+        <div class="bot-meta">
+          <div class="meta-role">Customer Service & Billing</div>
+          <div class="meta-action" id="action-ahri">Santai di coffee counter...</div>
+        </div>
+      </div>
+
+      <!-- Darius Card -->
+      <div class="bot-card" id="card-darius" data-bot="darius">
+        <div class="bot-card-header">
+          <div class="bot-avatar border-darius">🔵</div>
+          <div class="bot-info">
+            <div class="bot-name">NOC Darius</div>
+            <div class="bot-handle">@ntbdev_dariusbot</div>
+          </div>
+          <div class="bot-status-tag status-idle" id="status-darius">☕ IDLE (Lounge)</div>
+        </div>
+        <div class="bot-meta">
+          <div class="meta-role">Database, Docker & Patch</div>
+          <div class="meta-action" id="action-darius">Melihat whiteboard...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile HUD Toggle Button -->
+    <button class="hud-toggle-btn" id="hudToggleBtn" title="Toggle Panel Status Bot">🤖 Status Bot</button>
+  </div>
+
+  <!-- Mobile Backdrop for Chat Drawer -->
+  <div class="chat-backdrop" id="chatBackdrop"></div>
+
+  <!-- Floating Chat Toggle Trigger (Visible when Chat is Hidden) -->
+  <button class="floating-chat-trigger" id="floatingChatTrigger" title="Buka Perintah">
+    <span class="fct-icon">💬</span>
+    <span class="fct-text">Perintah</span>
+    <span class="fct-badge" id="chatBadge" style="display: none;">0</span>
+  </button>
+
+  <!-- Floating Toast Notifications for 3D View -->
+  <div class="floating-toast-container" id="toastContainer"></div>
+
+  <!-- Telegram Chat Panel (Right Dock / Mobile Drawer) -->
+  <aside class="chat-dock" id="chatDock">
+    <div class="chat-header">
+      <div class="chat-title-group">
+        <div class="tg-icon">✈️</div>
+        <div>
+          <div class="chat-group-title">NTB Dev Ops & Support</div>
+          <div class="chat-group-sub">3 Bot Agen • Virtual Office Group</div>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="chat-clear-btn" id="chatClearBtn" title="Bersihkan Semua Chat">🗑️ Bersihkan</button>
+        <button class="chat-close-btn" id="chatCloseBtn" title="Sembunyikan Chat (Tampilan Penuh 3D)">✕ Sembunyikan</button>
+      </div>
+    </div>
+
+    <!-- Chat Message List -->
+    <div class="chat-messages" id="chatMessages">
+      <!-- Populated dynamically via JS / SSE -->
+    </div>
+
+    <!-- Quick Action Chips -->
+    <div class="quick-chips-wrapper">
+      <div class="chips-title">Simulasi Cepat (Klik untuk Mention):</div>
+      <div class="chips-scroll">
+        <!-- Draven chips -->
+        <button class="action-chip chip-draven" data-prompt="@ntbdev_dravenbot Ping OLT Core dan cek routing gateway">
+          🔴 Draven: Ping OLT & Gateway
+        </button>
+        <button class="action-chip chip-draven" data-prompt="@ntbdev_dravenbot Cek status firewall dan trafik bandwidth">
+          🔴 Draven: Firewall & Traffic
+        </button>
+        <!-- Ahri chips -->
+        <button class="action-chip chip-ahri" data-prompt="@ntbdev_ahribot Followup antrean tiket komplain pelanggan">
+          🌸 Ahri: Followup Tiket
+        </button>
+        <button class="action-chip chip-ahri" data-prompt="@ntbdev_ahribot Rekap data billing invoice jatuh tempo">
+          🌸 Ahri: Rekap Billing
+        </button>
+        <!-- Darius chips -->
+        <button class="action-chip chip-darius" data-prompt="@ntbdev_dariusbot Jalankan backup database cluster snapshot">
+          🔵 Darius: Backup Database
+        </button>
+        <button class="action-chip chip-darius" data-prompt="@ntbdev_dariusbot Cek kesehatan Proxmox dan kontainer Docker">
+          🔵 Darius: Proxmox & Docker
+        </button>
+        <!-- Multi bot chips -->
+        <button class="action-chip chip-multi" data-prompt="@ntbdev_dravenbot @ntbdev_dariusbot Cek gateway transit dan cluster server bersamaan">
+          ⚡ Multi: Draven + Darius Cek Server
+        </button>
+        <button class="action-chip chip-multi" data-prompt="@ntbdev_dravenbot @ntbdev_ahribot @ntbdev_dariusbot Standby semua bot, lakukan evaluasi komprehensif">
+          ⭐ All Bots: Evaluasi Operasional
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat Input Form -->
+    <form class="chat-input-area" id="chatForm">
+      <div class="mention-helper">
+        <span class="mention-tag" data-tag="@ntbdev_dravenbot">@draven</span>
+        <span class="mention-tag" data-tag="@ntbdev_ahribot">@ahri</span>
+        <span class="mention-tag" data-tag="@ntbdev_dariusbot">@darius</span>
+      </div>
+      <div class="input-row">
+        <textarea 
+          id="chatInput" 
+          rows="1"
+          placeholder="Ketik perintah... (Kirim via tombol Kirim)" 
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" id="sendBtn" class="btn-send-main" title="Kirim Perintah ke Bot (Wajib Klik)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+          <span class="send-btn-label">Kirim</span>
+        </button>
+      </div>
+      <div class="chat-input-helper-text" id="chatInputHelper">
+        <span class="helper-info">Desktop: <b>Control+Enter</b> baris baru • Android: <b>Enter</b> baris baru • Wajib klik tombol <b>Kirim</b></span>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Live Terminal Log Modal / Drawer (Bottom) -->
+  <div class="terminal-drawer" id="terminalDrawer">
+    <div class="terminal-header">
+      <div class="term-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="term-title">TELEMETRY & ROBOTIC STATE TRANSITIONS</div>
+      <button class="term-toggle" id="termToggle">Minimize _</button>
+    </div>
+    <div class="terminal-body" id="termBody">
+      <div class="term-line text-dim">[SYSTEM] Three.js Engine r128 Initialized. Roblox Avatar Procedural Rig loaded.</div>
+      <div class="term-line text-cyan">[AGENT] 3 Multi-Agent Workers siap. Atur API Key &amp; Model AI di halaman Admin.</div>
+      <div class="term-line text-green">[READY] VirtualOffice aktif. Bot merespons mention @draven, @ahri, @darius.</div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <!-- Modal Manajemen User Akses -->
+  <div id="userMgmtModal" class="user-modal-overlay" style="display: none;">
+    <div class="user-modal-card">
+      <div class="user-modal-header">
+        <div class="user-modal-title">
+          <span style="font-size: 1.25rem;">👥</span>
+          <h3 style="margin: 0; font-size: 1.05rem; letter-spacing: 0.05em;">MANAJEMEN AKSES USER</h3>
+        </div>
+        <button class="user-modal-close" id="closeUserModalBtn" title="Tutup">&times;</button>
+      </div>
+      
+      <div class="user-modal-body">
+        <!-- Status Notification Box -->
+        <div id="userAlertBox" style="display: none; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 0.85rem;"></div>
+
+        <!-- Form Tambah User -->
+        <div class="user-form-box">
+          <h4 style="margin: 0 0 10px 0; font-size: 0.85rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em;">➕ Tambah User Baru</h4>
+          <form id="addUserForm" class="user-form-grid">
+            <input type="text" id="newUsername" placeholder="Username (misal: operator)" required autocomplete="off">
+            <input type="password" id="newPassword" placeholder="Password" required>
+            <input type="text" id="newName" placeholder="Nama Tampilan (opsional)">
+            <select id="newRole">
+              <option value="viewer">Viewer (Lihat Saja)</option>
+              <option value="admin">Admin (Kontrol Penuh)</option>
+            </select>
+            <button type="submit" class="btn-primary-add" id="submitAddUserBtn">Tambah User</button>
+          </form>
+        </div>
+
+        <!-- Daftar User -->
+        <div class="user-table-box" style="margin-top: 20px;">
+          <h4 style="margin: 0 0 10px 0; font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em;">📋 Daftar Pengguna Terdaftar</h4>
+          <div class="user-table-wrapper">
+            <table class="user-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Nama</th>
+                  <th>Dibuat</th>
+                  <th style="text-align: right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .btn-admin-link {
+      text-decoration: none;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.08);
+      border-color: rgba(251, 191, 36, 0.22);
+    }
+    .btn-admin-link:hover {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fef3c7;
+    }
+    .user-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .user-modal-card {
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.15);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #f1f5f9;
+      font-family: inherit;
+    }
+    .user-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #1e293b;
+      background: #0b1120;
+    }
+    .user-modal-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #38bdf8;
+    }
+    .user-modal-close {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+    .user-modal-close:hover {
+      color: #ef4444;
+    }
+    .user-modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .user-form-box {
+      background: #1e293b;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+    .user-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .user-form-grid input, .user-form-grid select {
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .user-form-grid input:focus, .user-form-grid select:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    .btn-primary-add {
+      grid-column: span 2;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary-add:hover {
+      background: #0369a1;
+    }
+    .user-table-wrapper {
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .user-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+    .user-table th {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 10px 14px;
+      font-weight: 600;
+    }
+    .user-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #1e293b;
+      color: #e2e8f0;
+    }
+    .user-table tr:last-child td {
+      border-bottom: none;
+    }
+    .badge-role {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-admin {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .badge-viewer {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .btn-action-del {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid #ef4444;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+    .btn-action-del:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+    .btn-action-pwd {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid #3b82f6;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      margin-right: 6px;
+    }
+    .btn-action-pwd:hover {
+      background: #3b82f6;
+      color: #fff;
+    }
+  </style>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

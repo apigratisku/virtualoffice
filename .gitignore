@@ -1,0 +1,9 @@
+node_modules/
+
+# Data lokal / rahasia — JANGAN pernah di-commit
+.env
+users.json
+data/
+*.log
+npm-debug.log*
+.DS_Store

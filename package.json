@@ -1,0 +1,17 @@
+{
+  "name": "virtualoffice",
+  "version": "1.1.0",
+  "description": "VirtualOffice - 3D Isometric Multi-Agent Office dengan API Key & Model AI per user di halaman Admin",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
+  }
+}

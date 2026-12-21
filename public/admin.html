@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin &amp; Pengaturan AI - VirtualOffice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070c18;
+      --panel: #0f172a;
+      --panel-2: #111c33;
+      --border: rgba(56, 189, 248, 0.22);
+      --border-soft: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --cyan: #38bdf8;
+      --blue: #3b82f6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% -10%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(ellipse at 100% 0%, rgba(99, 102, 241, 0.14), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    a { color: var(--cyan); }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 22px;
+      background: rgba(7, 12, 24, 0.88);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 1rem;
+    }
+    .brand .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .brand small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .chip strong { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-soft);
+      background: #1e293b;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: rgba(56, 189, 248, 0.55); background: #243349; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #fff;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #0369a1, #1d4ed8); }
+    .btn-success {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+    .btn-success:hover { background: rgba(34, 197, 94, 0.25); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.24); }
+    .btn-ghost { background: transparent; }
+    .btn-sm { padding: 4px 9px; font-size: 0.74rem; border-radius: 6px; }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .page-title h1 {
+      margin: 0 0 4px;
+      font-size: 1.4rem;
+      letter-spacing: 0.01em;
+    }
+    .page-title p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .card {
+      background: linear-gradient(180deg, rgba(17, 28, 51, 0.96), rgba(15, 23, 42, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42), 0 0 28px rgba(56, 189, 248, 0.06);
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(7, 12, 24, 0.55);
+      flex-wrap: wrap;
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #e0f2fe;
+      margin: 0;
+    }
+    .card-title span.ico { font-size: 1.1rem; }
+    .card-body { padding: 20px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+    }
+    .status-pill.ok {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .status-pill.warn {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .status-pill .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .hint {
+      margin: 0 0 18px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.07);
+      color: #bae6fd;
+      font-size: 0.82rem;
+    }
+    .alert {
+      display: none;
+      margin-bottom: 16px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      border: 1px solid transparent;
+      word-break: break-word;
+    }
+    .alert.show { display: block; }
+    .alert.ok {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+    .alert.err {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+    .alert.info {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.02em;
+    }
+    .field label small { color: var(--dim); font-weight: 500; }
+    .field input, .field select {
+      width: 100%;
+      background: #0b1220;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+    .field input::placeholder { color: #64748b; }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input { flex: 1; min-width: 0; }
+    .field .sub { font-size: 0.74rem; color: var(--dim); }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      align-items: center;
+    }
+    .actions-row .spacer { flex: 1; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .meta-item {
+      background: rgba(7, 12, 24, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .meta-item .k {
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 3px;
+    }
+    .meta-item .v {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .user-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 160px auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .user-form input, .user-form select {
+      background: #0b1220;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      min-width: 0;
+    }
+    .user-form input:focus, .user-form select:focus { outline: none; border-color: var(--cyan); }
+    .table-wrap {
+      margin-top: 18px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      overflow-x: auto;
+      background: rgba(7, 12, 24, 0.55);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-top: 1px solid var(--border-soft); color: #e2e8f0; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-admin {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .badge-viewer {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .row-actions { text-align: right; white-space: nowrap; }
+    .hidden { display: none !important; }
+    .footnote { color: var(--dim); font-size: 0.78rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .user-form { grid-template-columns: 1fr 1fr; }
+      .user-form button { grid-column: 1 / -1; }
+      .topbar { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        VirtualOffice Admin
+        <small>API Key, Model AI &amp; User</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="chip">👤 <strong id="whoami">Memuat...</strong> <span id="whoamiRole"></span></span>
+      <a class="btn" href="/">← Kembali ke Kantor</a>
+      <button class="btn btn-danger" id="logoutBtn" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-title">
+      <h1>⚙️ Admin &amp; Pengaturan AI</h1>
+      <p>Atur API Key dan model AI milik akun Anda sendiri. Tidak perlu Hermes — bot di kantor 3D memanggil API langsung dari server ini.</p>
+    </div>
+
+    <!-- API KEY & MODEL -->
+    <section class="card" id="aiCard">
+      <div class="card-header">
+        <h2 class="card-title"><span class="ico">🔑</span> API Key &amp; Model AI</h2>
+        <span class="status-pill warn" id="aiStatus"><span class="pulse"></span> Memuat...</span>
+      </div>
+      <div class="card-body">
+        <p class="hint">
+          Pengaturan ini milik akun <strong id="ownerName">Anda</strong> dan hanya dipakai saat akun ini mengirim perintah ke bot.
+          API key disimpan terenkripsi di server (bukan di browser, bukan di Git) dan tidak pernah ditampilkan penuh.
+        </p>
+
+        <div class="alert" id="aiAlert" role="status"></div>
+
+        <form id="aiForm" autocomplete="off">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="providerPreset">Provider / Preset Base URL</label>
+              <select id="providerPreset">
+                <option value="openai">OpenAI (api.openai.com)</option>
+                <option value="openrouter">OpenRouter (openrouter.ai)</option>
+                <option value="deepseek">DeepSeek (api.deepseek.com)</option>
+                <option value="groq">Groq (api.groq.com)</option>
+                <option value="together">Together AI (api.together.xyz)</option>
+                <option value="ollama">Ollama lokal (127.0.0.1:11434)</option>
+                <option value="custom">Custom / OpenAI-compatible</option>
+              </select>
+              <span class="sub">Preset hanya mengisi Base URL. Pastikan URL diakhiri <code>/v1</code> sesuai dokumentasi provider Anda.</span>
+            </div>
+
+            <div class="field full">
+              <label for="baseUrl">Base URL API <small>(endpoint chat completions ditambahkan otomatis: <code>/chat/completions</code>)</small></label>
+              <input type="url" id="baseUrl" placeholder="https://api.openai.com/v1" required>
+            </div>
+
+            <div class="field">
+              <label for="apiKey">API Key</label>
+              <div class="input-row">
+                <input type="password" id="apiKey" placeholder="Tempel API key di sini" autocomplete="new-password">
+                <button type="button" class="btn btn-ghost" id="toggleKeyBtn" title="Tampilkan / sembunyikan API key yang sedang diketik">👁</button>
+              </div>
+              <span class="sub" id="apiKeyHint">Belum ada API key tersimpan.</span>
+            </div>
+
+            <div class="field">
+              <label for="model">Model</label>
+              <input type="text" id="model" list="modelSuggestions" placeholder="contoh: gpt-4o-mini" required>
+              <datalist id="modelSuggestions">
+                <option value="gpt-4o-mini"></option>
+                <option value="gpt-4o"></option>
+                <option value="gpt-4.1-mini"></option>
+                <option value="openai/gpt-4o-mini"></option>
+                <option value="openai/gpt-4o"></option>
+                <option value="anthropic/claude-3.5-sonnet"></option>
+                <option value="deepseek-chat"></option>
+                <option value="deepseek-reasoner"></option>
+                <option value="llama-3.3-70b-versatile"></option>
+                <option value="llama3.1"></option>
+              </datalist>
+              <span class="sub">Nama model persis seperti di dashboard provider (case-sensitive).</span>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary" id="saveBtn">💾 Simpan Pengaturan</button>
+            <button type="button" class="btn btn-success" id="testBtn">🔌 Tes Koneksi</button>
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-danger" id="deleteBtn" title="Hapus API key & pengaturan AI akun ini">🗑 Hapus Pengaturan</button>
+          </div>
+        </form>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="k">Status</div>
+            <div class="v" id="metaStatus">-</div>
+          </div>
+          <div class="meta-item">
+            <div class="k">API Key tersimpan</div>
+            <div class="v" id="metaKey">-</div>
+          </div>
+          <div class="meta-item">
+            <div class="k">Terakhir diubah</div>
+            <div class="v" id="metaUpdated">-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN ONLY: USER MANAGEMENT -->
+    <section class="card hidden" id="usersCard">
+      <div class="card-header">
+        <h2 class="card-title"><span class="ico">👥</span> Manajemen User <span style="font-size:0.7rem;color:#fca5a5;border:1px solid rgba(239,68,68,.4);padding:2px 7px;border-radius:4px;">ADMIN</span></h2>
+      </div>
+      <div class="card-body">
+        <div class="alert" id="userAlert" role="status"></div>
+
+        <form id="addUserForm" class="user-form" autocomplete="off">
+          <input type="text" id="newUsername" placeholder="Username (3-30: a-z 0-9 _ . -)" required>
+          <input type="password" id="newPassword" placeholder="Password" required>
+          <input type="text" id="newName" placeholder="Nama tampilan (opsional)">
+          <select id="newRole">
+            <option value="viewer">Viewer (lihat saja)</option>
+            <option value="admin">Admin (kontrol penuh)</option>
+          </select>
+          <button type="submit" class="btn btn-primary">➕ Tambah</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Nama</th>
+                <th>Dibuat</th>
+                <th style="text-align:right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody">
+              <tr><td colspan="5" style="color:#64748b;">Memuat data user...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <p class="footnote">VirtualOffice — pengaturan AI disimpan server-side di <code>data/ai-settings.json</code> (terenkripsi AES-256-GCM).</p>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var PROVIDER_PRESETS = {
+      openai: { url: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+      openrouter: { url: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini' },
+      deepseek: { url: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+      groq: { url: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
+      together: { url: 'https://api.together.xyz/v1', model: 'meta-llama/Llama-3.3-70B-Instruct-Turbo' },
+      ollama: { url: 'http://127.0.0.1:11434/v1', model: 'llama3.1' },
+      custom: { url: '', model: '' }
+    };
+
+    var session = null;
+    var currentSettings = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var whoami = $('whoami');
+    var whoamiRole = $('whoamiRole');
+    var aiAlert = $('aiAlert');
+    var aiStatus = $('aiStatus');
+    var providerPreset = $('providerPreset');
+    var baseUrl = $('baseUrl');
+    var apiKey = $('apiKey');
+    var model = $('model');
+    var apiKeyHint = $('apiKeyHint');
+    var toggleKeyBtn = $('toggleKeyBtn');
+    var saveBtn = $('saveBtn');
+    var testBtn = $('testBtn');
+    var deleteBtn = $('deleteBtn');
+    var usersCard = $('usersCard');
+    var userAlert = $('userAlert');
+    var userTableBody = $('userTableBody');
+    var addUserForm = $('addUserForm');
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function showAlert(box, msg, type) {
+      box.className = 'alert show ' + (type || 'info');
+      box.textContent = msg;
+    }
+
+    function hideAlert(box) {
+      box.className = 'alert';
+      box.textContent = '';
+    }
+
+    function setStatus(ok, modelName) {
+      if (ok) {
+        aiStatus.className = 'status-pill ok';
+        aiStatus.innerHTML = '<span class="pulse"></span> Siap — ' + escapeHtml(modelName || 'terkonfigurasi');
+        $('metaStatus').textContent = 'Siap dipakai bot';
+      } else {
+        aiStatus.className = 'status-pill warn';
+        aiStatus.innerHTML = '<span class="pulse"></span> Belum diatur';
+        $('metaStatus').textContent = 'API Key & model belum lengkap';
+      }
+    }
+
+    function applySettings(s) {
+      currentSettings = s || null;
+      if (!s) return;
+      baseUrl.value = s.baseUrl || 'https://api.openai.com/v1';
+      model.value = s.model || '';
+      var presetKey = 'custom';
+      Object.keys(PROVIDER_PRESETS).forEach(function (k) {
+        if (PROVIDER_PRESETS[k].url && PROVIDER_PRESETS[k].url === baseUrl.value) presetKey = k;
+      });
+      providerPreset.value = presetKey;
+
+      if (s.hasApiKey) {
+        apiKey.value = '';
+        apiKey.placeholder = 'Biarkan kosong jika tidak ingin mengganti key';
+        apiKeyHint.textContent = 'API key tersimpan: ' + (s.apiKeyMasked || '••••') + ' — isi hanya jika ingin mengganti.';
+        $('metaKey').textContent = s.apiKeyMasked || '••••';
+      } else {
+        apiKey.value = '';
+        apiKey.placeholder = 'Tempel API key di sini';
+        apiKeyHint.textContent = 'Belum ada API key tersimpan.';
+        $('metaKey').textContent = 'Belum ada';
+      }
+
+      if (s.updatedAt) {
+        try {
+          $('metaUpdated').textContent = new Date(s.updatedAt).toLocaleString('id-ID');
+        } catch (e) {
+          $('metaUpdated').textContent = s.updatedAt;
+        }
+      } else {
+        $('metaUpdated').textContent = '-';
+      }
+
+      setStatus(Boolean(s.hasApiKey && s.model), s.model);
+    }
+
+    async function loadSettings() {
+      try {
+        var res = await fetch('/api/ai/settings');
+        if (res.status === 401) { window.location.href = '/login.html'; return; }
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal memuat pengaturan AI.');
+        applySettings(data);
+      } catch (e) {
+        showAlert(aiAlert, e.message || 'Gagal memuat pengaturan AI.', 'err');
+      }
+    }
+
+    providerPreset.addEventListener('change', function () {
+      var preset = PROVIDER_PRESETS[providerPreset.value];
+      if (!preset) return;
+      if (preset.url) {
+        baseUrl.value = preset.url;
+        if (!model.value.trim() || (currentSettings && !currentSettings.model)) {
+          model.value = preset.model;
+        }
+        // Kalau user ganti provider dan model masih model default provider sebelumnya, ganti juga.
+        var isOldDefault = Object.keys(PROVIDER_PRESETS).some(function (k) {
+          return PROVIDER_PRESETS[k].model && PROVIDER_PRESETS[k].model === model.value.trim();
+        });
+        if (isOldDefault) model.value = preset.model;
+      }
+    });
+
+    toggleKeyBtn.addEventListener('click', function () {
+      apiKey.type = apiKey.type === 'password' ? 'text' : 'password';
+      toggleKeyBtn.textContent = apiKey.type === 'password' ? '👁' : '🙈';
+    });
+
+    $('aiForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideAlert(aiAlert);
+      var payload = {
+        baseUrl: baseUrl.value.trim(),
+        model: model.value.trim()
+      };
+      if (apiKey.value.trim()) payload.apiKey = apiKey.value.trim();
+
+      if (!payload.model) {
+        showAlert(aiAlert, 'Nama model wajib diisi.', 'err');
+        return;
+      }
+      if (!payload.baseUrl) {
+        showAlert(aiAlert, 'Base URL wajib diisi.', 'err');
+        return;
+      }
+
+      saveBtn.disabled = true;
+      var oldLabel = saveBtn.textContent;
+      saveBtn.textContent = 'Menyimpan...';
+      try {
+        var res = await fetch('/api/ai/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal menyimpan pengaturan.');
+        applySettings(data.settings);
+        showAlert(aiAlert, data.message || 'Pengaturan AI berhasil disimpan.', 'ok');
+      } catch (err) {
+        showAlert(aiAlert, err.message || 'Gagal menyimpan pengaturan.', 'err');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = oldLabel;
+      }
+    });
+
+    testBtn.addEventListener('click', async function () {
+      hideAlert(aiAlert);
+      var payload = {
+        baseUrl: baseUrl.value.trim(),
+        model: model.value.trim()
+      };
+      if (apiKey.value.trim()) payload.apiKey = apiKey.value.trim();
+
+      if (!payload.model) {
+        showAlert(aiAlert, 'Isi nama model terlebih dahulu sebelum tes koneksi.', 'err');
+        return;
+      }
+      if (!payload.apiKey && !(currentSettings && currentSettings.hasApiKey)) {
+        showAlert(aiAlert, 'Isi API Key terlebih dahulu sebelum tes koneksi.', 'err');
+        return;
+      }
+
+      testBtn.disabled = true;
+      var oldLabel = testBtn.textContent;
+      testBtn.textContent = 'Menguji koneksi...';
+      try {
+        var res = await fetch('/api/ai/test', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Tes koneksi gagal.');
+        showAlert(aiAlert, '✅ ' + (data.message || 'Koneksi berhasil.'), 'ok');
+      } catch (err) {
+        showAlert(aiAlert, '❌ ' + (err.message || 'Tes koneksi gagal.'), 'err');
+      } finally {
+        testBtn.disabled = false;
+        testBtn.textContent = oldLabel;
+      }
+    });
+
+    deleteBtn.addEventListener('click', async function () {
+      if (!confirm('Hapus API Key dan pengaturan AI untuk akun ini?')) return;
+      hideAlert(aiAlert);
+      try {
+        var res = await fetch('/api/ai/settings', { method: 'DELETE' });
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Gagal menghapus pengaturan.');
+        applySettings(data.settings);
+        providerPreset.value = 'openai';
+        baseUrl.value = data.settings.baseUrl || 'https://api.openai.com/v1';
+        model.value = '';
+        showAlert(aiAlert, data.message || 'Pengaturan AI dihapus.', 'ok');
+      } catch (err) {
+        showAlert(aiAlert, err.message || 'Gagal menghapus pengaturan.', 'err');
+      }
+    });
+
+    // ---------- Manajemen User (admin) ----------
+    async function loadUserTable() {
+      if (!userTableBody) return;
+      try {
+        var res = await fetch('/api/admin/users');
+        if (!res.ok) {
+          var errData = await res.json().catch(function () { return {}; });
+          throw new Error(errData.error || 'Gagal memuat data user.');
+        }
+        var data = await res.json();
+        userTableBody.innerHTML = '';
+        (data.users || []).forEach(function (u) {
+          var tr = document.createElement('tr');
+          var isSelf = u.username === data.currentUser;
+          tr.innerHTML =
+            '<td><strong>' + escapeHtml(u.username) + '</strong> ' + (isSelf ? '<small style="color:#38bdf8;">(Anda)</small>' : '') + '</td>' +
+            '<td><span class="badge ' + (u.role === 'admin' ? 'badge-admin' : 'badge-viewer') + '">' + escapeHtml(u.role) + '</span></td>' +
+            '<td>' + escapeHtml(u.name || '-') + '</td>' +
+            '<td>' + escapeHtml((u.createdAt || '').slice(0, 10) || '-') + '</td>' +
+            '<td class="row-actions">' +
+              '<button class="btn btn-sm" data-action="pwd" data-user="' + escapeHtml(u.username) + '">Passwd</button> ' +
+              (!isSelf ? '<button class="btn btn-danger btn-sm" data-action="del" data-user="' + escapeHtml(u.username) + '">Hapus</button>' : '') +
+            '</td>';
+          userTableBody.appendChild(tr);
+        });
+      } catch (e) {
+        showAlert(userAlert, e.message, 'err');
+      }
+    }
+
+    if (userTableBody) {
+      userTableBody.addEventListener('click', async function (ev) {
+        var btn = ev.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var username = btn.getAttribute('data-user');
+        if (!username) return;
+
+        if (action === 'pwd') {
+          var newPass = prompt('Masukkan password baru untuk user "' + username + '":');
+          if (!newPass || !newPass.trim()) return;
+          try {
+            var res = await fetch('/api/admin/users/' + encodeURIComponent(username), {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ password: newPass.trim() })
+            });
+            var data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Gagal mengubah password.');
+            showAlert(userAlert, data.message || 'Password berhasil diubah.', 'ok');
+          } catch (e) {
+            showAlert(userAlert, e.message, 'err');
+          }
+        } else if (action === 'del') {
+          if (!confirm('Hapus akses user "' + username + '" secara permanen?')) return;
+          try {
+            var delRes = await fetch('/api/admin/users/' + encodeURIComponent(username), { method: 'DELETE' });
+            var delData = await delRes.json();
+            if (!delRes.ok) throw new Error(delData.error || 'Gagal menghapus user.');
+            showAlert(userAlert, delData.message || 'User berhasil dihapus.', 'ok');
+            loadUserTable();
+          } catch (e) {
+            showAlert(userAlert, e.message, 'err');
+          }
+        }
+      });
+    }
+
+    if (addUserForm) {
+      addUserForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideAlert(userAlert);
+        var payload = {
+          username: $('newUsername').value.trim(),
+          password: $('newPassword').value.trim(),
+          name: $('newName').value.trim(),
+          role: $('newRole').value
+        };
+        if (!payload.username || !payload.password) return;
+        try {
+          var res = await fetch('/api/admin/users', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          var data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Gagal menambah user.');
+          showAlert(userAlert, data.message || 'User berhasil ditambahkan.', 'ok');
+          addUserForm.reset();
+          loadUserTable();
+        } catch (err) {
+          showAlert(userAlert, err.message, 'err');
+        }
+      });
+    }
+
+    $('logoutBtn').addEventListener('click', async function () {
+      if (!confirm('Keluar dari sesi VirtualOffice?')) return;
+      try { await fetch('/api/logout', { method: 'POST' }); } catch (e) {}
+      window.location.href = '/login.html';
+    });
+
+    // ---------- Init ----------
+    (async function init() {
+      try {
+        var res = await fetch('/api/session');
+        if (res.status === 401) { window.location.href = '/login.html'; return; }
+        session = await res.json();
+      } catch (e) {
+        showAlert(aiAlert, 'Gagal memeriksa sesi login.', 'err');
+        return;
+      }
+      whoami.textContent = session.name ? session.name + ' (' + session.username + ')' : session.username;
+      whoamiRole.textContent = '· ' + (session.role || 'viewer');
+      $('ownerName').textContent = session.username;
+
+      await loadSettings();
+
+      if (session.role === 'admin') {
+        usersCard.classList.remove('hidden');
+        loadUserTable();
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>
